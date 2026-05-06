@@ -8,7 +8,8 @@
 	"kv_namespaces": [
 		{
 			"binding": "CLIPBOARD",
-			"id": "<改成你的KV ID>"
+			"id": "0a4b61f19a444b1ba5688b85f55b09f4",
+			"preview_id": "be0903c84f6e4ead8e379b560aa6fc61"
 		}
 	],
 	"dev": {
