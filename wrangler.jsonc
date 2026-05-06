@@ -1,0 +1,17 @@
+{
+	"name": "clipboard",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-05-06",
+	"observability": {
+		"enabled": true,
+	},
+	"kv_namespaces": [
+		{
+			"binding": "CLIPBOARD",
+			"id": "<改成你的KV ID>"
+		}
+	],
+	"dev": {
+		"ip": "0.0.0.0"
+	}
+}
