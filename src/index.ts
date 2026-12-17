@@ -506,7 +506,7 @@ function buildHtml(key, content) {
 
 // ─── Main Handler ─────────────────────────────────────────────────────────────
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url  = new URL(request.url);
     const path = url.pathname;
 
@@ -546,6 +546,14 @@ export default {
         await env.CLIPBOARD.put(key, content, {
           expirationTtl: 60 * 60 * 24 * 30
         });
+
+				// 清除该 key 对应的缓存（HTML + .txt）
+				try {
+					await ctx.cache.purge({ tags: [`pad:${key}`] });
+				} catch (e) {
+					console.error('cache purge failed', e);
+				}
+
         return new Response(JSON.stringify({ ok: true }), {
           headers: { 'Content-Type': 'application/json' }
         });
@@ -574,7 +582,8 @@ export default {
       return new Response(content, {
         headers: {
           'Content-Type': 'text/plain; charset=UTF-8',
-          'Cache-Control': 'no-store',
+          "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+					'Cache-Tag': `pad:${key}`,
           'X-Robots-Tag': 'noindex',
         }
       });
@@ -585,7 +594,8 @@ export default {
     return new Response(html, {
       headers: {
         'Content-Type': 'text/html; charset=UTF-8',
-        'Cache-Control': 'no-store',
+        "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+				'Cache-Tag': `pad:${key}`,
         'X-Content-Type-Options': 'nosniff',
       }
     });
